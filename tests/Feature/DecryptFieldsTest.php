@@ -2,6 +2,7 @@
 
 namespace Sneakyx\LaravelDynamicEncryption\Tests\Feature;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -115,7 +116,7 @@ class DecryptFieldsTest extends Orchestra
     }
 }
 
-class DecryptModel extends \Illuminate\Database\Eloquent\Model
+class DecryptModel extends Model
 {
     protected $table = 'decrypt_models';
 

@@ -2,6 +2,7 @@
 
 namespace Sneakyx\LaravelDynamicEncryption\Tests\Unit;
 
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Model;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Sneakyx\LaravelDynamicEncryption\Casts\EncryptedNullableCast;
@@ -116,7 +117,7 @@ class EncryptedNullableCastTest extends Orchestra
 
         // Policy: fail
         config(['dynamic-encryption.on_decryption_error' => 'fail']);
-        $this->expectException(\Illuminate\Contracts\Encryption\DecryptException::class);
+        $this->expectException(DecryptException::class);
         $cast->get($model, 'secret', $invalidPrefixed, []);
     }
 }

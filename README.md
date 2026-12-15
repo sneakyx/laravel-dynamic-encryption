@@ -291,7 +291,7 @@ abstract class TestCase extends BaseTestCase
 - Use a non-persistent cache store shared by your PHP workers (memcached/redis). Avoid the `array` driver.
 
 ## Compatibility
-Tested with Laravel 10.
+Tested with Laravel 11,12 and 13.
 
 ## License
 MIT

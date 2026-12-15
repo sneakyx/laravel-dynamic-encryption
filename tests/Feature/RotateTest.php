@@ -2,10 +2,14 @@
 
 namespace Sneakyx\LaravelDynamicEncryption\Tests\Feature;
 
+use App\Models\AllSecret;
+use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Orchestra\Testbench\TestCase as Orchestra;
+use Sneakyx\LaravelDynamicEncryption\Casts\EncryptedNullableCast;
 use Sneakyx\LaravelDynamicEncryption\Providers\DynamicEncryptionServiceProvider;
 use Sneakyx\LaravelDynamicEncryption\Services\StorageManager;
 
@@ -79,7 +83,7 @@ class RotateTest extends Orchestra
 
     public function test_command_fails_without_all_or_model(): void
     {
-        $this->artisan('dynamic-encrypter:rotate')->expectsOutputToContain('No models specified')->assertExitCode(\Illuminate\Console\Command::FAILURE);
+        $this->artisan('dynamic-encrypter:rotate')->expectsOutputToContain('No models specified')->assertExitCode(Command::FAILURE);
     }
 
     public function test_all_discovers_encryptable_models(): void
@@ -137,7 +141,7 @@ PHP
             ->expectsOutputToContain('Re-encrypting model: App\Models\AllSecret')
             ->assertExitCode(0);
 
-        $this->assertSame('gamma', \App\Models\AllSecret::query()->first()->token);
+        $this->assertSame('gamma', AllSecret::query()->first()->token);
 
         // Cleanup created file
         @unlink($modelPath);
@@ -150,7 +154,7 @@ PHP
 
         $this->artisan('dynamic-encrypter:rotate', ['--model' => [TestSecret::class]])
             ->expectsOutputToContain('No password found in cache')
-            ->assertExitCode(\Illuminate\Console\Command::FAILURE);
+            ->assertExitCode(Command::FAILURE);
     }
 
     public function test_aborts_on_confirmation_no_without_changes(): void
@@ -240,7 +244,7 @@ PHP
     }
 }
 
-class TestSecret extends \Illuminate\Database\Eloquent\Model
+class TestSecret extends Model
 {
     protected $table = 'test_secrets';
 
@@ -249,7 +253,7 @@ class TestSecret extends \Illuminate\Database\Eloquent\Model
     protected function casts(): array
     {
         return [
-            'token' => \Sneakyx\LaravelDynamicEncryption\Casts\EncryptedNullableCast::class,
+            'token' => EncryptedNullableCast::class,
         ];
     }
 }

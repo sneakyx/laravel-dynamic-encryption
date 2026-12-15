@@ -4,6 +4,17 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-15
+### Removed
+- Laravel 10 compatibility
+- AGENTS.md with code guidelines
+### Added
+- Laravel 13 compatibility
+### Changed
+- Compatibility section in README.md
+- Minimum PHP-Version to 8.2
+- pinted with new laravel pint rules
+
 ## [0.6.0] - 2026-03-03
 ### Added
 - New `EncryptedNullableJsonCast` for encrypted nullable JSON/Arrays.
